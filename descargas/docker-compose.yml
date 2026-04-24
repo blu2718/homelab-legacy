@@ -1,0 +1,90 @@
+x-env: &env
+  TZ: America/Santiago
+  PUID: 1000
+  PGID: 1000
+
+services:
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    environment:
+      <<: *env
+      WEBUI_PORT: 8081
+    volumes:
+      - ./qbittorrent:/config
+      - /mnt/hdd/Almacenamiento/Descargas:/downloads
+    ports:
+      - "8081:8081"
+      - "6881:6881"
+      - "6881:6881/udp"
+    restart: unless-stopped
+    networks:
+      - proxy
+      - arrs
+
+  lidarr:
+    image: lscr.io/linuxserver/lidarr:latest
+    container_name: lidarr
+    environment:
+      <<: *env
+    volumes:
+      - ./lidarr:/config
+      - /mnt/hdd/Almacenamiento/Biblioteca:/media
+      - /mnt/hdd/Almacenamiento/Descargas:/downloads
+    ports:
+      - "8686:8686"
+    restart: unless-stopped
+    networks:
+      - proxy
+      - arrs
+
+  radarr:
+    image: lscr.io/linuxserver/radarr:latest
+    container_name: radarr
+    environment:
+      <<: *env
+    volumes:
+      - ./radarr:/config
+      - /mnt/hdd/Almacenamiento/Biblioteca:/media
+      - /mnt/hdd/Almacenamiento/Descargas:/downloads
+    ports:
+      - "7878:7878"
+    restart: unless-stopped
+    networks:
+      - arrs
+      - proxy
+
+  bazarr:
+    image: lscr.io/linuxserver/bazarr:latest
+    container_name: bazarr
+    environment:
+      <<: *env
+    volumes:
+      - ./bazarr:/config
+      - /mnt/hdd/Almacenamiento/Biblioteca:/media
+      - /mnt/hdd/Almacenamiento/Descargas:/downloads
+    ports:
+      - "6767:6767"
+    restart: unless-stopped
+    networks:
+      - arrs
+      - proxy
+
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    container_name: prowlarr
+    environment:
+      <<: *env
+    volumes:
+      - ./prowlarr:/config
+    ports:
+      - "9696:9696"
+    restart: unless-stopped
+    networks:
+      - arrs
+      - proxy
+
+networks:
+  arrs:
+  proxy:
+    external: true

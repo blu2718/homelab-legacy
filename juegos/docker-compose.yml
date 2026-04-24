@@ -1,0 +1,22 @@
+x-env: &env
+  TZ: America/Santiago
+  PUID: 1000
+  PGID: 1000
+
+services:
+  pmcserver:
+    image: gameservermanagers/gameserver:pmc
+    container_name: pmcserver
+    environment:
+      <<: *env
+    volumes:
+      - ./pmcserver:/data
+    ports:
+      - "25565:25565"
+    restart: unless-stopped
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

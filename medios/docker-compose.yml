@@ -1,0 +1,45 @@
+x-env: &env
+  TZ: America/Santiago
+  PUID: 1000
+  PGID: 1000
+
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    environment:
+      <<: *env
+    volumes:
+      - ./jellyfin:/config
+      - ./cache:/cache
+      - /mnt/hdd/Almacenamiento/Biblioteca:/media
+    ports:
+      - "8096:8096"
+    restart: unless-stopped
+    group_add:
+      - "992"
+      - "996"
+      - "44"
+    networks:
+      - proxy
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+
+  fun-jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: fun-jellyfin
+    environment:
+      <<: *env
+    volumes:
+      - ./fun-jellyfin:/config
+      - ./fun-jellyfin-cache:/cache
+      - /mnt/hdd/Almacenamiento/Biblioteca:/media
+    ports:
+      - "1313:8096"
+    restart: unless-stopped
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

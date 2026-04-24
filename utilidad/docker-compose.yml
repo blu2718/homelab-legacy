@@ -1,0 +1,55 @@
+x-env: &env
+  TZ: America/Santiago
+  PUID: 1000
+  PGID: 1000
+
+services:
+  glance:
+    image: glanceapp/glance:latest
+    container_name: glance
+    environment:
+      <<: *env
+    volumes:
+      - ./glance/config:/app/config
+      - ./glance/assets:/app/assets
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - "8280:8080"
+    restart: unless-stopped
+    networks:
+      - proxy
+
+  watchtower:
+    image: containrrr/watchtower:latest
+    container_name: watchtower
+    environment:
+      TZ: America/Santiago
+      WATCHTOWER_CLEANUP: "true"
+      WATCHTOWER_SCHEDULE: "0 3 * * *"
+      WATCHTOWER_LABEL_ENABLE: "true"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    networks:
+      - proxy
+
+  openwebui:
+    image: ghcr.io/open-webui/open-webui:main-slim
+    container_name: openwebui
+    environment:
+      TZ: America/Santiag
+      DATA_DIR: /app/backend/data
+    volumes:
+      - ./openwebui:/app/backend/data
+    ports:
+      - "3000:8080"
+    restart: unless-stopped
+    networks:
+      - proxy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+networks:
+  proxy:
+    external: true

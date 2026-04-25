@@ -38,7 +38,7 @@ services:
     image: ghcr.io/open-webui/open-webui:main-slim
     container_name: openwebui
     environment:
-      TZ: America/Santiag
+      TZ: America/Santiago
       DATA_DIR: /app/backend/data
     volumes:
       - ./openwebui:/app/backend/data

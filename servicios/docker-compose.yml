@@ -4,21 +4,6 @@ x-env: &env
   PGID: 1000
 
 services:
-  mumble:
-    image: mumblevoip/mumble-server:latest
-    container_name: mumble-server
-    hostname: mumble-server
-    environment:
-      <<: *env
-    volumes:
-      - ./mumble:/data
-    ports:
-      - "64738:64738"
-      - "64738:64738/udp"
-    restart: unless-stopped
-    networks:
-      - proxy
-
   searxng:
     image: searxng/searxng:latest
     container_name: searxng

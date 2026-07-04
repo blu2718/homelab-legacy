@@ -17,8 +17,6 @@ services:
     ports:
       - "8280:8080"
     restart: unless-stopped
-    networks:
-      - proxy
 
   watchtower:
     image: containrrr/watchtower:latest
@@ -31,8 +29,6 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
-    networks:
-      - proxy
 
   openwebui:
     image: ghcr.io/open-webui/open-webui:main-slim
@@ -45,13 +41,7 @@ services:
     ports:
       - "3000:8080"
     restart: unless-stopped
-    networks:
-      - proxy
     extra_hosts:
       - "host.docker.internal:host-gateway"
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
-
-networks:
-  proxy:
-    external: true

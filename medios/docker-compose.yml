@@ -16,8 +16,6 @@ services:
     ports:
       - "8096:8096"
     restart: unless-stopped
-    networks:
-      - proxy
     group_add:
       - "992"
       - "996"
@@ -37,9 +35,3 @@ services:
     ports:
       - "1313:8096"
     restart: unless-stopped
-    networks:
-      - proxy
-
-networks:
-  proxy:
-    external: true

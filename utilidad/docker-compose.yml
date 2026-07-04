@@ -18,18 +18,6 @@ services:
       - "8280:8080"
     restart: unless-stopped
 
-  watchtower:
-    image: containrrr/watchtower:latest
-    container_name: watchtower
-    environment:
-      TZ: America/Santiago
-      WATCHTOWER_CLEANUP: "true"
-      WATCHTOWER_SCHEDULE: "0 3 * * *"
-      WATCHTOWER_LABEL_ENABLE: "true"
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-    restart: unless-stopped
-
   openwebui:
     image: ghcr.io/open-webui/open-webui:main-slim
     container_name: openwebui

@@ -6,12 +6,12 @@ x-env: &env
 services:
   jellyfin:
     image: jellyfin/jellyfin:latest
-    container_name: jellyfin
+    container_name: jellyfin-lūx
     environment:
       <<: *env
     volumes:
-      - ./jellyfin:/config
-      - ./cache:/cache
+      - ./jellyfin-lūx:/config
+      - ./jellyfin-lūx-cache:/cache
       - /mnt/hdd/Almacenamiento/Biblioteca:/media
     ports:
       - "8096:8096"
@@ -25,13 +25,19 @@ services:
 
   fun-jellyfin:
     image: jellyfin/jellyfin:latest
-    container_name: fun-jellyfin
+    container_name: jellyfin-obscūra
     environment:
       <<: *env
     volumes:
-      - ./fun-jellyfin:/config
-      - ./fun-jellyfin-cache:/cache
+      - ./jellyfin-obscūra:/config
+      - ./jellyfin-obscūra-cache:/cache
       - /mnt/hdd/Almacenamiento/Biblioteca:/media
     ports:
       - "1313:8096"
     restart: unless-stopped
+    group_add:
+      - "992"
+      - "996"
+      - "44"
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128

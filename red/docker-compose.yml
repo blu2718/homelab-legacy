@@ -1,0 +1,40 @@
+x-env: &env
+    TZ: America/Santiago
+    PUID: 1000
+    PGID: 1000
+
+services:
+    pihole:
+        container_name: pihole
+        image: pihole/pihole:latest
+        ports:
+            - "53:53/tcp"
+            - "53:53/udp"
+            - "82:80/tcp"
+            - "444:443/tcp"
+        environment:
+            <<: *env
+            # Set a password to access the web interface. Not setting one will result in a random password being assigned
+            FTLCONF_webserver_api_password: "correct horse battery staple"
+            # If using Docker's default `bridge` network setting the dns listening mode should be set to 'ALL'
+            FTLCONF_dns_listeningMode: "ALL"
+        # Volumes store your data between container upgrades
+        volumes:
+            - "./etc-pihole:/etc/pihole"
+        cap_add:
+            # Optional, if Pi-hole should get some more processing time
+            - SYS_NICE
+        restart: unless-stopped
+
+    nginx-proxy-manager:
+        image: "jc21/nginx-proxy-manager:2.15.1"
+        restart: unless-stopped
+        environment:
+            <<: *env
+        ports:
+            - "80:80"
+            - "81:81"
+            - "443:443"
+        volumes:
+            - ./data:/data
+            - ./letsencrypt:/etc/letsencrypt

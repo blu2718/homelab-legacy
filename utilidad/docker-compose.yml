@@ -3,6 +3,7 @@ x-env: &env
     PUID: 1000
     PGID: 1000
 
+services:
     openwebui:
         image: ghcr.io/open-webui/open-webui:main-slim
         container_name: openwebui

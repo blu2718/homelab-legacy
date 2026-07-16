@@ -1,43 +1,43 @@
 x-env: &env
-  TZ: America/Santiago
-  PUID: 1000
-  PGID: 1000
+    TZ: America/Santiago
+    PUID: 1000
+    PGID: 1000
 
 services:
-  jellyfin:
-    image: jellyfin/jellyfin:latest
-    container_name: jellyfin-lūx
-    environment:
-      <<: *env
-    volumes:
-      - ./jellyfin-lūx:/config
-      - ./jellyfin-lūx-cache:/cache
-      - /mnt/hdd/Almacenamiento/Biblioteca:/media
-    ports:
-      - "8096:8096"
-    restart: unless-stopped
-    group_add:
-      - "992"
-      - "996"
-      - "44"
-    devices:
-      - /dev/dri/renderD128:/dev/dri/renderD128
+    jellyfin:
+        image: jellyfin/jellyfin:latest
+        container_name: jellyfin-lūx
+        environment:
+            <<: *env
+        volumes:
+            - ./jellyfin-lūx:/config
+            - ./jellyfin-lūx-cache:/cache
+            - /mnt/hdd/Almacenamiento/Biblioteca:/media
+        ports:
+            - "8096:8096"
+        restart: unless-stopped
+        group_add:
+            - "992"
+            - "996"
+            - "44"
+        devices:
+            - /dev/dri/renderD128:/dev/dri/renderD128
 
-  fun-jellyfin:
-    image: jellyfin/jellyfin:latest
-    container_name: jellyfin-obscūra
-    environment:
-      <<: *env
-    volumes:
-      - ./jellyfin-obscūra:/config
-      - ./jellyfin-obscūra-cache:/cache
-      - /mnt/hdd/Almacenamiento/Biblioteca:/media
-    ports:
-      - "1313:8096"
-    restart: unless-stopped
-    group_add:
-      - "992"
-      - "996"
-      - "44"
-    devices:
-      - /dev/dri/renderD128:/dev/dri/renderD128
+    fun-jellyfin:
+        image: jellyfin/jellyfin:latest
+        container_name: jellyfin-obscūra
+        environment:
+            <<: *env
+        volumes:
+            - ./jellyfin-obscūra:/config
+            - ./jellyfin-obscūra-cache:/cache
+            - /mnt/hdd/Almacenamiento/Biblioteca:/media
+        ports:
+            - "1313:8096"
+        restart: unless-stopped
+        group_add:
+            - "992"
+            - "996"
+            - "44"
+        devices:
+            - /dev/dri/renderD128:/dev/dri/renderD128

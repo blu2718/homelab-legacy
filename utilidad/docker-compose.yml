@@ -11,11 +11,7 @@ services:
             TZ: America/Santiago
             DATA_DIR: /app/backend/data
         volumes:
-            - ./openwebui-date:/app/backend/data
+            - ./openwebui-data:/app/backend/data
         ports:
             - "3000:8080"
         restart: unless-stopped
-        extra_hosts:
-            - "host.docker.internal:host-gateway"
-        labels:
-            - "com.centurylinklabs.watchtower.enable=true"

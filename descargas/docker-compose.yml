@@ -12,12 +12,24 @@ services:
             WEBUI_PORT: 8081
         volumes:
             - ./qbittorrent-config:/config
-            - ${DISK_BETA}/Descargas:/descargas_otros
-            - ${DISK_ALPHA}/Descargas:/descargas_peliculas
+            - ${DISK_BETA}/Descargas:/downloads_beta
+            - ${DISK_ALPHA}/Descargas:/downloads_alpha
         ports:
             - "8081:8081"
             - "6881:6881"
             - "6881:6881/udp"
+        restart: unless-stopped
+
+    sonarr:
+        image: lscr.io/linuxserver/sonarr:latest
+        environment:
+            <<: *env
+        volumes:
+            - ./sonarr-config:/config
+            - ${DISK_BETA}/Biblioteca:/media
+            - ${DISK_BETA}/Descargas:/downloads_beta
+        ports:
+            - "8989:8989"
         restart: unless-stopped
 
     lidarr:
@@ -28,7 +40,7 @@ services:
         volumes:
             - ./lidarr-config:/config
             - ${DISK_BETA}/Biblioteca:/media
-            - ${DISK_BETA}/Descargas:/downloads
+            - ${DISK_BETA}/Descargas:/downloads_beta
         ports:
             - "8686:8686"
         restart: unless-stopped
@@ -41,7 +53,7 @@ services:
         volumes:
             - ./radarr-config:/config
             - ${DISK_ALPHA}/Biblioteca:/media
-            - ${DISK_ALPHA}/Descargas:/downloads
+            - ${DISK_ALPHA}/Descargas:/downloads_alpha
         ports:
             - "7878:7878"
         restart: unless-stopped
@@ -54,7 +66,7 @@ services:
         volumes:
             - ./bazarr-config:/config
             - ${DISK_ALPHA}/Biblioteca:/media
-            - ${DISK_ALPHA}/Descargas:/downloads
+            - ${DISK_ALPHA}/Descargas:/downloads_alpha
         ports:
             - "6767:6767"
         restart: unless-stopped

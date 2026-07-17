@@ -12,7 +12,8 @@ services:
             WEBUI_PORT: 8081
         volumes:
             - ./qbittorrent-config:/config
-            - /mnt/hdd/Almacenamiento/Descargas:/downloads
+            - ${DISK_BETA}/Descargas:/descargas_otros
+            - ${DISK_ALPHA}/Descargas:/descargas_peliculas
         ports:
             - "8081:8081"
             - "6881:6881"
@@ -26,8 +27,8 @@ services:
             <<: *env
         volumes:
             - ./lidarr-config:/config
-            - /mnt/hdd/Almacenamiento/Biblioteca:/media
-            - /mnt/hdd/Almacenamiento/Descargas:/downloads
+            - ${DISK_BETA}/Biblioteca:/media
+            - ${DISK_BETA}/Descargas:/downloads
         ports:
             - "8686:8686"
         restart: unless-stopped
@@ -39,8 +40,8 @@ services:
             <<: *env
         volumes:
             - ./radarr-config:/config
-            - /mnt/hdd/Almacenamiento/Biblioteca:/media
-            - /mnt/hdd/Almacenamiento/Descargas:/downloads
+            - ${DISK_ALPHA}/Biblioteca:/media
+            - ${DISK_ALPHA}/Descargas:/downloads
         ports:
             - "7878:7878"
         restart: unless-stopped
@@ -52,8 +53,8 @@ services:
             <<: *env
         volumes:
             - ./bazarr-config:/config
-            - /mnt/hdd/Almacenamiento/Biblioteca:/media
-            - /mnt/hdd/Almacenamiento/Descargas:/downloads
+            - ${DISK_ALPHA}/Biblioteca:/media
+            - ${DISK_ALPHA}/Descargas:/downloads
         ports:
             - "6767:6767"
         restart: unless-stopped

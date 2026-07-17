@@ -11,7 +11,7 @@ services:
             <<: *env
             WEBUI_PORT: 8081
         volumes:
-            - ./qbittorrent:/config
+            - ./qbittorrent-config:/config
             - /mnt/hdd/Almacenamiento/Descargas:/downloads
         ports:
             - "8081:8081"
@@ -25,7 +25,7 @@ services:
         environment:
             <<: *env
         volumes:
-            - ./lidarr:/config
+            - ./lidarr-config:/config
             - /mnt/hdd/Almacenamiento/Biblioteca:/media
             - /mnt/hdd/Almacenamiento/Descargas:/downloads
         ports:
@@ -38,7 +38,7 @@ services:
         environment:
             <<: *env
         volumes:
-            - ./radarr:/config
+            - ./radarr-config:/config
             - /mnt/hdd/Almacenamiento/Biblioteca:/media
             - /mnt/hdd/Almacenamiento/Descargas:/downloads
         ports:
@@ -51,7 +51,7 @@ services:
         environment:
             <<: *env
         volumes:
-            - ./bazarr:/config
+            - ./bazarr-config:/config
             - /mnt/hdd/Almacenamiento/Biblioteca:/media
             - /mnt/hdd/Almacenamiento/Descargas:/downloads
         ports:
@@ -64,7 +64,7 @@ services:
         environment:
             <<: *env
         volumes:
-            - ./prowlarr:/config
+            - ./prowlarr-config:/config
         ports:
             - "9696:9696"
         restart: unless-stopped

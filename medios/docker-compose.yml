@@ -12,7 +12,8 @@ services:
         volumes:
             - ./jellyfin-lūx:/config
             - ./jellyfin-lūx-cache:/cache
-            - /mnt/hdd/Almacenamiento/Biblioteca:/media
+            - ${DISK_ALPHA}/Biblioteca:/media_alpha
+            - ${DISK_BETA}/Biblioteca:/media_beta
         ports:
             - "8096:8096"
         restart: unless-stopped
@@ -31,7 +32,7 @@ services:
         volumes:
             - ./jellyfin-obscūra:/config
             - ./jellyfin-obscūra-cache:/cache
-            - /mnt/hdd/Almacenamiento/Biblioteca:/media
+            - ${DISK_GAMMA}/Biblioteca:/media
         ports:
             - "1313:8096"
         restart: unless-stopped

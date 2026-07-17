@@ -14,4 +14,4 @@ services:
             - 3923:3923
         volumes:
             - ./copyparty-cfg:/cfg
-            - /mnt/hdd/Almacenamiento/Archivos:/
+            - ${DISK_GAMMA}/Almacenamiento/Archivos:/

@@ -1,0 +1,13 @@
+include:
+    - path: red/docker-compose.yml
+      project_directory: ./red
+    - path: servicios/docker-compose.yml
+      project_directory: ./servicios
+    - path: utilidad/docker-compose.yml
+      project_directory: ./utilidad
+    - path: medios/docker-compose.yml
+      project_directory: ./medios
+    - path: descargas/docker-compose.yml
+      project_directory: ./descargas
+    - path: almacenamiento/docker-compose.yml
+      project_directory: ./almacenamiento

@@ -18,9 +18,7 @@ services:
             - "8096:8096"
         restart: unless-stopped
         group_add:
-            - "992"
-            - "996"
-            - "44"
+            - "993"
         devices:
             - /dev/dri/renderD128:/dev/dri/renderD128
 
@@ -37,8 +35,6 @@ services:
             - "1313:8096"
         restart: unless-stopped
         group_add:
-            - "992"
-            - "996"
-            - "44"
+            - "993"
         devices:
             - /dev/dri/renderD128:/dev/dri/renderD128

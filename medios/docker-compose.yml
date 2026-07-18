@@ -19,8 +19,6 @@ services:
         restart: unless-stopped
         group_add:
             - "993"
-            - "992"
-            - "996"
             - "44"
         devices:
             - /dev/dri/renderD128:/dev/dri/renderD128
@@ -39,8 +37,6 @@ services:
         restart: unless-stopped
         group_add:
             - "993"
-            - "992"
-            - "996"
             - "44"
         devices:
             - /dev/dri/renderD128:/dev/dri/renderD128

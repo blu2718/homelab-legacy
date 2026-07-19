@@ -14,4 +14,4 @@ services:
             - 3923:3923
         volumes:
             - ./copyparty-cfg:/cfg
-            - ${DISK_GAMMA}/Archivos:/
+            - ${DISK_GAMMA}/Archivos:/Archivos

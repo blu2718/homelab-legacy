@@ -4,9 +4,9 @@ x-env: &env
     PGID: 1000
 
 services:
-    jellyfin:
+    jellyfin-lux:
         image: jellyfin/jellyfin:latest
-        container_name: jellyfin-lūx
+        container_name: jellyfin-lux
         environment:
             <<: *env
         volumes:
@@ -23,9 +23,9 @@ services:
         devices:
             - /dev/dri/renderD128:/dev/dri/renderD128
 
-    fun-jellyfin:
+    jellyfin-obscura:
         image: jellyfin/jellyfin:latest
-        container_name: jellyfin-obscūra
+        container_name: jellyfin-obscura
         environment:
             <<: *env
         volumes:

@@ -12,6 +12,9 @@ services:
             DATA_DIR: /app/backend/data
         volumes:
             - ./openwebui-data:/app/backend/data
-        ports:
-            - "3000:8080"
         restart: unless-stopped
+
+networks:
+  default:
+      name: homelab-net
+      external: true

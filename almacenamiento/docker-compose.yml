@@ -7,11 +7,13 @@ services:
     copyparty:
         image: copyparty/ac:latest
         container_name: copyparty
-        user: "1000:1000"
         environment:
             <<: *env
-        ports:
-            - 3923:3923
         volumes:
             - ./copyparty-cfg:/cfg
             - ${DISK_GAMMA}/Archivos:/Archivos
+
+networks:
+  default:
+      name: homelab-net
+      external: true

@@ -14,8 +14,6 @@ services:
             - ./jellyfin-lūx-cache:/cache
             - ${DISK_ALPHA}/Biblioteca:/media_alpha
             - ${DISK_BETA}/Biblioteca:/media_beta
-        ports:
-            - "8096:8096"
         restart: unless-stopped
         group_add:
             - "993"
@@ -32,11 +30,14 @@ services:
             - ./jellyfin-obscūra:/config
             - ./jellyfin-obscūra-cache:/cache
             - ${DISK_GAMMA}/Biblioteca:/media
-        ports:
-            - "1313:8096"
         restart: unless-stopped
         group_add:
             - "993"
             - "44"
         devices:
             - /dev/dri/renderD128:/dev/dri/renderD128
+
+networks:
+  default:
+      name: homelab-net
+      external: true

@@ -11,6 +11,9 @@ services:
             <<: *env
         volumes:
             - ./searxng-config:/etc/searxng
-        ports:
-            - "8082:8080"
         restart: unless-stopped
+
+networks:
+  default:
+      name: homelab-net
+      external: true

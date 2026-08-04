@@ -28,8 +28,6 @@ services:
             - ./sonarr-config:/config
             - ${DISK_BETA}/Biblioteca:/media
             - ${DISK_BETA}/Descargas:/downloads_beta
-        ports:
-            - "8989:8989"
         restart: unless-stopped
 
     lidarr:
@@ -41,8 +39,6 @@ services:
             - ./lidarr-config:/config
             - ${DISK_BETA}/Biblioteca:/media
             - ${DISK_BETA}/Descargas:/downloads_beta
-        ports:
-            - "8686:8686"
         restart: unless-stopped
 
     radarr:
@@ -54,8 +50,6 @@ services:
             - ./radarr-config:/config
             - ${DISK_ALPHA}/Biblioteca:/media
             - ${DISK_ALPHA}/Descargas:/downloads_alpha
-        ports:
-            - "7878:7878"
         restart: unless-stopped
 
     bazarr:
@@ -67,8 +61,6 @@ services:
             - ./bazarr-config:/config
             - ${DISK_ALPHA}/Biblioteca:/media
             - ${DISK_ALPHA}/Descargas:/downloads_alpha
-        ports:
-            - "6767:6767"
         restart: unless-stopped
 
     prowlarr:
@@ -78,6 +70,9 @@ services:
             <<: *env
         volumes:
             - ./prowlarr-config:/config
-        ports:
-            - "9696:9696"
         restart: unless-stopped
+
+networks:
+  default:
+      name: homelab-net
+      external: true
